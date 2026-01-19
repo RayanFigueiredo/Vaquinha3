@@ -1,0 +1,58 @@
+<html>
+<head>
+<meta charset="UTF-8">
+</head>
+<body>
+
+<p class="p1"><span class="s1">let arrecadado = 0;</span></p>
+<p class="p1"><span class="s1">const meta = 10000;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function doar() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const valor = Number(document.getElementById("valor").value);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (valor &lt;= 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alert("Digite um valor válido.");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>arrecadado += valor;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("arrecadado").innerText =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>arrecadado.toLocaleString("pt-BR", { minimumFractionDigits: 2 });</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>atualizarProgresso();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("valor").value = "";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>alert("Contribuição registrada com sucesso.");</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function atualizarProgresso() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>let porcentagem = (arrecadado / meta) * 100;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (porcentagem &gt; 100) porcentagem = 100;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("progressoBarra").style.width = porcentagem + "%";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("porcentagem").innerText =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>porcentagem.toFixed(1) + "% da meta atingida";</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function copiarPix() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const pix = document.getElementById("pixEmail").innerText;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>navigator.clipboard.writeText(pix).then(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alert("PIX copiado com sucesso!");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Gerar QR Code PIX automaticamente</span></p>
+<p class="p1"><span class="s1">window.onload = function () {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const pix = document.getElementById("pixEmail").innerText;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const qrCodeUrl =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>"https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=" +</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>encodeURIComponent(pix);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("qrcode").src = qrCodeUrl;</span></p>
+<p class="p1"><span class="s1">};</span></p>
+
+</body>
+</html>
